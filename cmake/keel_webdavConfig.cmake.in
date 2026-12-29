@@ -1,0 +1,13 @@
+@PACKAGE_INIT@
+
+include(CMakeFindDependencyMacro)
+find_dependency(keel)
+find_dependency(keel_xml)
+find_dependency(keel_net)
+find_dependency(keel_crypto)
+
+include("${CMAKE_CURRENT_LIST_DIR}/keel_webdavTargets.cmake")
+if(NOT TARGET keel::webdav AND TARGET keel::keel_webdav)
+    add_library(keel::webdav ALIAS keel::keel_webdav)
+endif()
+check_required_components(keel_webdav)
